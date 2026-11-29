@@ -98,7 +98,7 @@ SetupLanguageModelForLtex() (
 SetupLatex() {
 
 	if command -v pacman &>/dev/null; then
-		sudo pacman -S texlive texlive-langgerman texlive-doc --needed --noconfirm
+		sudo pacman -S texlive texlive-langgerman texlive-doc biber --needed --noconfirm
 		InstallAurPackage "ltex-ls-bin"
 	fi
 
