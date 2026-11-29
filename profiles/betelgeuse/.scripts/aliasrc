@@ -2,12 +2,11 @@
 
 alias vim=nvim
 
-podman-svc() (
-	cd / || return
+podman-svc() {
 	/usr/bin/sudo -H -u podman-svc env \
 		XDG_RUNTIME_DIR="/run/user/$(id -u podman-svc)" \
 		/usr/bin/podman "$@"
-)
+}
 
 as-backup-user() (
 	cd / || return
