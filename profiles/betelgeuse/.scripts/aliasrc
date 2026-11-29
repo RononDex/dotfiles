@@ -13,3 +13,5 @@ as-backup-user() (
 	/usr/bin/sudo -H -u backup-svc /usr/bin/sh -c \
 		'cd "$HOME" && exec "$@"' sh "$@"
 )
+
+alias podman=podman-svc
