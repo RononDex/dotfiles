@@ -1,0 +1,7 @@
+[Unit]
+Description=Update Betelgeuse Podman Compose projects
+
+[Service]
+Type=oneshot
+WorkingDirectory=/srv/data/podman-containers
+ExecStart=/usr/bin/bash "%h/scripts/update-compose.sh"
