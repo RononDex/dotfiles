@@ -141,6 +141,7 @@ Run `ai` from a project directory. It creates or reuses a sandbox identified by
 that directory's canonical path and mounts the directory at `/workspace`.
 **Edits inside `/workspace` change the host project too.** OpenCode data is
 mounted separately at `/root/.local/share/opencode` using a named volume.
+New sandboxes get a 16 GiB sparse root disk; existing sandboxes are not resized.
 
 ### Editable configuration
 

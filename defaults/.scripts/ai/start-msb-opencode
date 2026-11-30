@@ -38,6 +38,7 @@ if ! exists; then
 	# A named volume for the OpenCode config/data dirs keeps logins and plugins
 	# if the sandbox is ever recreated with --replace.
 	msb create "$IMAGE" --name "$NAME" -c "$CPUS" -m "$MEM" \
+		--root-disk 16G \
 		-v "$WORKDIR:$GUEST_DIR" \
 		--mount-named "${NAME}-home:/root/.local/share/opencode" \
 		-w "$GUEST_DIR" \
