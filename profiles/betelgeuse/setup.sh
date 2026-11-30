@@ -105,12 +105,17 @@ podman_home=~podman-svc
 podman_unit_dir="$podman_home/.config/systemd/user"
 sudo -u podman-svc mkdir -p "$podman_unit_dir" "$podman_home/scripts"
 sudo -u podman-svc tee "$podman_home/scripts/update-compose.sh" \
-	< "$scriptDir/podman/update-compose.sh" >/dev/null
+	<"$scriptDir/podman/update-compose.sh" >/dev/null
 for unit in podman-compose-update.{service,timer}; do
-	sudo -u podman-svc tee "$podman_unit_dir/$unit" < "$scriptDir/podman/$unit" >/dev/null
+	sudo -u podman-svc tee "$podman_unit_dir/$unit" <"$scriptDir/podman/$unit" >/dev/null
 done
 sudo systemctl --user --machine=podman-svc@.host daemon-reload
 sudo systemctl --user --machine=podman-svc@.host enable --now podman-compose-update.timer
+
+sudo mkdir -p /home/podman-svc/.config/containers/containers.conf.d
+sudo cp ${scriptDir}/podman/90-client-ip.conf /home/podman-svc/.config/containers/containers.conf.d/90-client-ip.conf
+
+sudo chown -R podman-svc:podman-svc /home/podman-svc/.config/containers/containers.conf.d
 
 ### ----------------------------------------------------
 ### Setup backup stuff

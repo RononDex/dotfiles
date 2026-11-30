@@ -16,3 +16,5 @@ getsubids -g "$user"
 
 runuser -u "$user" -- mkdir -p "$home/.config/containers/systemd"
 loginctl enable-linger "$user"
+
+sudo usermod -a -G sag-admins podman-svc
