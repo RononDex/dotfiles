@@ -7,7 +7,7 @@ echo ""
 # Display disk usages
 if [[ $- == *i* && -t 1 ]]; then
 	printf '\nDisk usage\n'
-	printf '---------------------'
+	printf '---------------------\n'
 
 	df -h --output=pcent,used,size,avail,fstype,target \
 		-x tmpfs -x devtmpfs -x overlay -x efivarfs |
