@@ -16,3 +16,5 @@ as-backup-user() (
 
 alias podman=podman-svc
 alias container-update-logs='sudo journalctl _UID="$(id -u podman-svc)" _SYSTEMD_USER_UNIT=podman-compose-update.service -n 100'
+alias backup-server-logs="sudo journalctl -u restic-server-backup.service -n 100"
+alias backup-hostpoint-logs="sudo journalctl -u restic-hostpoint-backup.service -n 100"
