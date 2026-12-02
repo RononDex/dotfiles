@@ -1,5 +1,6 @@
 {
   "$schema": "https://opencode.ai/config.json",
+  "instructions": ["/etc/opencode/AGENTS.md"],
   "model": "openai/gpt-6.2-sol",
   "providers": {
     "openai": {

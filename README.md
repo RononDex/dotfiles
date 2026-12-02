@@ -149,8 +149,9 @@ New sandboxes get a 16 GiB sparse root disk; existing sandboxes are not resized.
 | --- | --- | --- |
 | [defaults/.scripts/ai/opencode.json](defaults/.scripts/ai/opencode.json) | `/etc/opencode/opencode.json` | Defaults to GPT-6.2 Sol with medium effort when OpenAI is connected |
 | [defaults/.scripts/ai/cli.json](defaults/.scripts/ai/cli.json) | `/root/.config/opencode/cli.json` | Terminal settings: One Dark theme and animations enabled by default |
+| [defaults/.scripts/ai/AGENTS.md](defaults/.scripts/ai/AGENTS.md) | `/etc/opencode/AGENTS.md` | Shared engineering guidance loaded alongside project instructions |
 
-Each launch, including `ai --shell`, copies both JSON files from beside the
+Each launch, including `ai --shell`, copies these files from beside the
 launcher into the guest—even for existing sandboxes. Invalid JSON stops launch.
 The guest `cli.json` is replaced by the supplied file. The launcher installs
 CC Safety Net once per sandbox, including existing ones, using OpenCode's
