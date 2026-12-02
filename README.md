@@ -134,7 +134,7 @@ Aliases live in [defaults/.scripts/aliasrc](defaults/.scripts/aliasrc).
 
 The [`ai` launcher](defaults/.scripts/ai/start-msb-opencode) requires `msb` on the
 host. The Desktop, Laptop, and Euclid profiles call `SetupMicrosandbox` to install
-it. First launch also needs network access to install OpenCode and its plugins
+it. Launches need network access to install or update OpenCode and its plugins
 inside the guest.
 
 Run `ai` from a project directory. It creates or reuses a sandbox identified by
@@ -169,13 +169,13 @@ Keep credentials out of committed configuration.
 | `OC_IMAGE` | `node:22-bookworm` |
 | `OC_CPUS` | `2` |
 | `OC_MEM` | `4G` |
-| `OC_VERSION` | `2.3.2` |
+| `OC_VERSION` | `latest` |
 | `ECC_REF` | `main` |
 
 For example: `OC_CPUS=4 OC_MEM=8G ai`.
-Image and resource settings apply when creating a sandbox; OpenCode and ECC
-versions are used during first-time provisioning, not automatically upgraded on
-each launch.
+Image and resource settings apply when creating a sandbox. Each launch installs
+OpenCode from npm's `latest` tag, including in existing sandboxes. Set
+`OC_VERSION` to a specific version to pin it.
 
 ## Repository layout
 

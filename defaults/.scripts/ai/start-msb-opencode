@@ -11,7 +11,7 @@ IMAGE="${OC_IMAGE:-node:22-bookworm}"
 CPUS="${OC_CPUS:-2}"
 MEM="${OC_MEM:-4G}"
 ECC_REF="${ECC_REF:-main}"
-OC_VERSION="${OC_VERSION:-2.3.2}" # OpenCode 2 (npm: @opencode/cli); "latest" also works
+OC_VERSION="${OC_VERSION:-latest}"
 GUEST_DIR="/workspace"
 
 command -v msb >/dev/null || {
@@ -48,17 +48,19 @@ elif ! running; then
 	msb start -q "$NAME"
 fi
 
-# One-time setup inside the guest. A marker file makes it idempotent.
+# Refresh OpenCode on every launch, but provision guest dependencies only once.
 msb exec -q "$NAME" -- bash -lc "$(
 	cat <<EOF
 set -euo pipefail
-[ -f /root/.oc-provisioned ] && exit 0
-echo '>> provisioning (first run only)...'
-export DEBIAN_FRONTEND=noninteractive
-apt-get update -qq && apt-get install -y -qq git curl ca-certificates ripgrep >/dev/null
+if [ ! -f /root/.oc-provisioned ]; then
+  echo '>> provisioning (first run only)...'
+  export DEBIAN_FRONTEND=noninteractive
+  apt-get update -qq && apt-get install -y -qq git curl ca-certificates ripgrep >/dev/null
+fi
 
 # OpenCode 2 ships as @opencode/cli; the old opencode-ai package is still 1.x
-npm install -g "@opencode/cli@$OC_VERSION" >/dev/null
+npm install -g --prefer-online "@opencode/cli@\$1" >/dev/null
+[ -f /root/.oc-provisioned ] && exit 0
 
 # ECC: build the OpenCode payload and install globally
 #git clone --depth 1 -b "$ECC_REF" https://github.com/affaan-m/ECC.git /opt/ECC
@@ -81,7 +83,7 @@ fi
 touch /root/.oc-provisioned
 echo '>> provisioning done'
 EOF
-)"
+)" bash "$OC_VERSION"
 
 # Install CC Safety Net in existing guests too, without repeating base provisioning.
 msb exec -q "$NAME" -- bash -lc '
