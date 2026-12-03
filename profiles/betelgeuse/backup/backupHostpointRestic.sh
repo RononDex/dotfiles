@@ -20,7 +20,8 @@ echo "Starting Hostpoint backup on $(date)"
 echo "--------------------------------"
 
 echo "Mounting Hostpoint through sshfs..."
-sshfs -o ro,compression=yes,transform_symlinks hostpoint-sag: $HOSTPOINT_MOUNT
+# Let Restic record original symlink targets while the kernel blocks traversal.
+sshfs -o ro,compression=yes,no_contain_symlinks,nosymfollow hostpoint-sag: "$HOSTPOINT_MOUNT"
 trap 'if mountpoint -q -- "$HOSTPOINT_MOUNT"; then fusermount3 -u -- "$HOSTPOINT_MOUNT"; fi' EXIT
 
 export RCLONE_PASSWORD_COMMAND='/usr/bin/cat /home/backup-svc/crypt-store/rclone-pw'
