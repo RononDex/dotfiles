@@ -23,9 +23,24 @@ config=$LIMINE_CONFIG_PATH
 theme=$1
 tmp=$(mktemp "${config}.theme.XXXXXX")
 backup=
-trap 'rm -f -- "$tmp" ${backup:+"$backup"}' EXIT
+wallpaper_tmp=
+trap 'rm -f -- "$tmp" ${backup:+"$backup"} ${wallpaper_tmp:+"$wallpaper_tmp"}' EXIT
 
-awk '
+wallpaper_name=limine-wallpaper.jpg
+wallpaper_entry="wallpaper: boot():/$wallpaper_name"
+installed_wallpaper_entry=
+if grep -Fxq -- "$wallpaper_entry" "$theme"; then
+	wallpaper_tmp=$(mktemp "${config%/*}/limine-wallpaper.XXXXXX")
+	cp -- "${theme%/*}/$wallpaper_name" "$wallpaper_tmp"
+	wallpaper_hash=$(b2sum < "$wallpaper_tmp")
+	wallpaper_hash=${wallpaper_hash%% *}
+	# Keep the previous image available if config enrollment rolls back.
+	installed_wallpaper_name="limine-wallpaper-$wallpaper_hash.jpg"
+	wallpaper="${config%/*}/$installed_wallpaper_name"
+	installed_wallpaper_entry="wallpaper: boot():/$installed_wallpaper_name#$wallpaper_hash"
+fi
+
+awk -v wallpaper_entry="$wallpaper_entry" -v installed_wallpaper_entry="$installed_wallpaper_entry" '
 	function key(line) {
 		if (!match(line, /^[[:space:]]*[[:alnum:]_]+[[:space:]]*:/)) return ""
 		line = tolower(substr(line, 1, RLENGTH))
@@ -48,6 +63,10 @@ awk '
 			}
 			themed[option] = 1
 		}
+		if ($0 == wallpaper_entry) {
+			if (installed_wallpaper_entry == "") exit 1
+			$0 = installed_wallpaper_entry
+		}
 		print
 		next
 	}
@@ -58,6 +77,11 @@ awk '
 	!managed && (entry || !(key($0) in themed)) { print }
 	END { if (!entry || managed) exit 1 }
 ' "$theme" "$config" > "$tmp"
+
+if [[ -n "$wallpaper_tmp" ]] && ! cmp -s -- "$wallpaper" "$wallpaper_tmp"; then
+	sync -f "$wallpaper_tmp"
+	mv -fT -- "$wallpaper_tmp" "$wallpaper"
+fi
 
 if cmp -s -- "$config" "$tmp"; then
 	exit 0
