@@ -82,7 +82,7 @@ UEFI_BOOT_ORDER=first
 ### Formatting Boot Entry
 ### Define the number of spaces to indent each line of the boot entry in '$ESP_PATH/limine.conf'.
 ### If not set, the default is 2.
-#SPACE_NUMBER=2
+SPACE_NUMBER=4
 
 
 ### Boot Integrity Check

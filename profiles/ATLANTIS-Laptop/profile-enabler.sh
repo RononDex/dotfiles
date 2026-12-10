@@ -114,3 +114,6 @@ echo "Regenerating initramfs"
 sudo mkinitcpio -P
 
 SetupWinBoat
+
+. "$scriptDir/../../functions/themingFunctions.sh"
+SetupLimineTheming "$scriptDir/../../defaults/.files/limine-theme.conf" || exit 1

@@ -1,9 +1,13 @@
 #!/bin/bash
 
+if [[ ! -d /sys/firmware/efi/efivars ]]; then
+	echo "ATLANTIS-Desktop requires UEFI firmware variables to install Limine." >&2
+	exit 1
+fi
+
 scriptDir="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 . $scriptDir/../../functions/htcVivePro2Functions.sh
 
-sudo cp $scriptDir/overrides/grub/grub /etc/default/grub
 sudo cp $scriptDir/overrides/udev/30-amdgpu-pm.rules /etc/udev/rules.d/30-amdgpu-pm.rules
 sudo cp $scriptDir/overrides/udev/60-virpil-controls.rules /etc/udev/rules.d/60-virpil-controls.rules
 cp $scriptDir/overrides/hyprland/custom-config.lua ~/.config/hypr/configs/custom-config.lua
@@ -126,6 +130,11 @@ fi
 
 SetupWinBoat
 
-echo "Updating grub config"
-sudo cp $scriptDir/overrides/grub/grub /etc/default/grub
-sudo grub-mkconfig -o /boot/grub/grub.cfg
+echo "Generating Limine boot entries"
+sudo limine-mkinitcpio || exit 1
+
+echo "Installing Limine as a UEFI boot option"
+sudo limine-install || exit 1
+
+. "$scriptDir/../../functions/themingFunctions.sh"
+SetupLimineTheming "$scriptDir/../../defaults/.files/limine-theme.conf" || exit 1

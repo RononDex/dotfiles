@@ -96,4 +96,7 @@ chmod +x ~/.scripts/bashprofile
 SetupWinBoat
 
 echo "Regenerating initramfs"
-sudo mkinitcpio -P
+sudo limine-mkinitcpio || exit 1
+
+. "$scriptDir/../../functions/themingFunctions.sh"
+SetupLimineTheming "$scriptDir/../../defaults/.files/limine-theme.conf" || exit 1
