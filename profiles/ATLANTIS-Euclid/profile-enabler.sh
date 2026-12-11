@@ -10,6 +10,7 @@ sudo cp $scriptDir/mkinitcpio/mkinitcpio.conf /etc/mkinitcpio/mkinitcpio.conf
 sudo cp $scriptDir/overrides/xorg/20-keybord.conf /etc/X11/xorg.conf.d/20-keyboard.conf
 sudo cp $scriptDir/overrides/cmdline /etc/kernel/cmdline
 cp $scriptDir/overrides/hyprland/custom-config.lua ~/.config/hypr/configs/custom-config.lua
+install -Dm644 "$scriptDir/overrides/icons/default/index.theme" ~/.local/share/icons/default/index.theme
 cp $scriptDir/overrides/waybar/active-modules-bottom.json ~/.config/waybar/active-modules-bottom.json
 cp $scriptDir/overrides/waybar/bar-output.json ~/.config/waybar/bar-output.json
 cp $scriptDir/overrides/waybar/custom-modules-config.json ~/.config/waybar/custom-modules-config.json
@@ -99,4 +100,5 @@ echo "Regenerating initramfs"
 sudo limine-mkinitcpio || exit 1
 
 . "$scriptDir/../../functions/themingFunctions.sh"
-SetupLimineTheming "$scriptDir/../../defaults/.files/limine-theme.conf" || exit 1
+SetupLimineTheming "$scriptDir/../../defaults/.files/limine-theme.conf" \
+	"$scriptDir/overrides/limine/limine-wallpaper.jpg" || exit 1

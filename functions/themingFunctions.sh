@@ -11,7 +11,7 @@ SetupQTTheming() (
 SetupLimineTheming() {
 	[ -f /usr/lib/limine/limine-common-functions ] || return 0
 
-	sudo bash -s -- "$1" <<'BASH'
+	sudo bash -s -- "$1" "${2:-}" <<'BASH'
 set -e
 source /usr/lib/limine/limine-common-functions
 load_config >/dev/null 2>&1 || exit 0
@@ -31,7 +31,7 @@ wallpaper_entry="wallpaper: boot():/$wallpaper_name"
 installed_wallpaper_entry=
 if grep -Fxq -- "$wallpaper_entry" "$theme"; then
 	wallpaper_tmp=$(mktemp "${config%/*}/limine-wallpaper.XXXXXX")
-	cp -- "${theme%/*}/$wallpaper_name" "$wallpaper_tmp"
+	cp -- "${2:-${theme%/*}/$wallpaper_name}" "$wallpaper_tmp"
 	wallpaper_hash=$(b2sum < "$wallpaper_tmp")
 	wallpaper_hash=${wallpaper_hash%% *}
 	# Keep the previous image available if config enrollment rolls back.
