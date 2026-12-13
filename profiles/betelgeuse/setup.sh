@@ -80,6 +80,19 @@ echo "Setting up podman user"
 sudo bash ${scriptDir}/setup-podman-user.sh
 
 echo "Setting up podman config"
+
+# Setup correct boot order for pasta network driver (podman)
+uid=$(id -u -- "${1:-podman-svc}")
+unit="user@${uid}.service"
+dropin="/etc/systemd/system/${unit}.d"
+
+sudo install -d -m 0755 "$dropin"
+sudo tee "$dropin/50-wait-for-network.conf" >/dev/null <<'EOF'
+[Unit]
+Wants=NetworkManager-wait-online.service
+After=NetworkManager-wait-online.service
+EOF
+
 sudo mkdir -p /srv/data/podman-volumes
 sudo chown podman-svc:podman-svc /srv/data/podman-volumes
 sudo chmod 0700 /srv/data/podman-volumes # Only top level should have 0700 permissions
