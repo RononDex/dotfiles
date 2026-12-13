@@ -6,12 +6,6 @@ SetupGrub() (
 
 	local theme="graphite-default-${1:-1080p}"
 	local resolution="${2:-1920x1080}"
-	local disable_os_prober=true
-	local packages=(grub efibootmgr mkinitcpio)
-	if [[ ${3:-} == os-prober ]]; then
-		packages+=(os-prober fuse3)
-		disable_os_prober=false
-	fi
 
 	local efivars=/sys/firmware/efi/efivars
 	if [[ ! -d $efivars || $(cat /sys/firmware/efi/fw_platform_size) != 64 ]]; then
@@ -39,7 +33,7 @@ SetupGrub() (
 		return 1
 	fi
 
-	sudo pacman -S --needed --noconfirm "${packages[@]}" || return 1
+	sudo pacman -S --needed --noconfirm grub efibootmgr mkinitcpio os-prober fuse3 || return 1
 	local boot_abstraction
 	boot_abstraction=$(sudo grub-probe --target=abstraction /boot) || return 1
 	if [[ $boot_abstraction == *cryptodisk* ]]; then
@@ -82,7 +76,6 @@ SetupGrub() (
 		cat "${BASH_SOURCE[0]%/*}/../defaults/.files/grub" || return 1
 		printf '\nGRUB_THEME="%s/theme.txt"\n' "$theme_dir"
 		printf 'GRUB_GFXMODE="%s,auto"\n' "$resolution"
-		printf 'GRUB_DISABLE_OS_PROBER=%s\n' "$disable_os_prober"
 	} > "$defaults" || return 1
 	if ! sudo cmp -s -- "$defaults" /etc/default/grub; then
 		sudo install -m 644 --backup=numbered -- "$defaults" /etc/default/grub || return 1

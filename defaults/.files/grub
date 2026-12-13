@@ -3,10 +3,14 @@ GRUB_DEFAULT=0
 GRUB_TIMEOUT=5
 GRUB_TIMEOUT_STYLE=menu
 GRUB_DISTRIBUTOR="Arch"
-GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet lsm=landlock,lockdown,yama,integrity,apparmor,bpf"
+# Show the FIDO2 touch notice on the console while the initramfs unlocks root.
+GRUB_CMDLINE_LINUX_DEFAULT="lsm=landlock,lockdown,yama,integrity,apparmor,bpf rd.systemd.journald.forward_to_console=1 rd.systemd.journald.max_level_console=notice"
 GRUB_PRELOAD_MODULES="part_gpt part_msdos"
 GRUB_GFXPAYLOAD_LINUX=keep
 GRUB_DISABLE_RECOVERY=true
+GRUB_DISABLE_OS_PROBER=false
+# Firmware can retain entries for loaders that no longer exist.
+GRUB_DISABLE_BOOTNEXT=true
 
 GRUB_CMDLINE_LINUX=""
 if [ -r /etc/kernel/cmdline ]; then

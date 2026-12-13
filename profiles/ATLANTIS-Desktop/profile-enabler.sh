@@ -126,4 +126,4 @@ fi
 SetupWinBoat
 
 echo "Installing GRUB with the Graphite theme"
-SetupGrub 4k 3840x2160 os-prober || exit 1
+SetupGrub 4k 3840x2160 || exit 1
