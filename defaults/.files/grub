@@ -1,0 +1,15 @@
+# Managed by the ATLANTIS profile installers.
+GRUB_DEFAULT=0
+GRUB_TIMEOUT=5
+GRUB_TIMEOUT_STYLE=menu
+GRUB_DISTRIBUTOR="Arch"
+GRUB_CMDLINE_LINUX_DEFAULT="loglevel=3 quiet lsm=landlock,lockdown,yama,integrity,apparmor,bpf"
+GRUB_PRELOAD_MODULES="part_gpt part_msdos"
+GRUB_GFXPAYLOAD_LINUX=keep
+GRUB_DISABLE_RECOVERY=true
+
+GRUB_CMDLINE_LINUX=""
+if [ -r /etc/kernel/cmdline ]; then
+	# GRUB detects the root filesystem and supplies the initramfs itself.
+	GRUB_CMDLINE_LINUX=$(sed -E 's/(^|[[:space:]])(root|BOOT_IMAGE|initrd)=[^[:space:]]+/\1/g' /etc/kernel/cmdline)
+fi

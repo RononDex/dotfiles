@@ -6,9 +6,9 @@ scriptDir="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 
 . $scriptDir/../../functions/astroFunctions.sh
 
-sudo cp $scriptDir/mkinitcpio/mkinitcpio.conf /etc/mkinitcpio/mkinitcpio.conf
+sudo install -Dm644 "$scriptDir/overrides/mkinitcpio/mkinitcpio.conf" /etc/mkinitcpio.conf || exit 1
 sudo cp $scriptDir/overrides/xorg/20-keybord.conf /etc/X11/xorg.conf.d/20-keyboard.conf
-sudo cp $scriptDir/overrides/cmdline /etc/kernel/cmdline
+sudo install -Dm644 "$scriptDir/overrides/cmdline" /etc/kernel/cmdline || exit 1
 cp $scriptDir/overrides/hyprland/custom-config.lua ~/.config/hypr/configs/custom-config.lua
 install -Dm644 "$scriptDir/overrides/icons/default/index.theme" ~/.local/share/icons/default/index.theme
 cp $scriptDir/overrides/waybar/active-modules-bottom.json ~/.config/waybar/active-modules-bottom.json
@@ -96,9 +96,5 @@ chmod +x ~/.scripts/bashprofile
 
 SetupWinBoat
 
-echo "Regenerating initramfs"
-sudo limine-mkinitcpio || exit 1
-
-. "$scriptDir/../../functions/themingFunctions.sh"
-SetupLimineTheming "$scriptDir/../../defaults/.files/limine-theme.conf" \
-	"$scriptDir/overrides/limine/limine-wallpaper.jpg" || exit 1
+echo "Installing GRUB with the Graphite theme"
+SetupGrub 2k 2880x1920 || exit 1

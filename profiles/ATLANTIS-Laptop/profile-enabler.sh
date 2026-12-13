@@ -8,10 +8,10 @@ scriptDir="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 
 sudo cp $scriptDir/overrides/xorg/20-keybord.conf /etc/X11/xorg.conf.d/20-keyboard.conf
 sudo cp $scriptDir/overrides/xorg/21-touchpad.conf /etc/X11/xorg.conf.d/21-touchpad.conf
-sudo cp $scriptDir/overrides/mkinitcpio/mkinitcpio.conf /etc/mkinitcpio.conf
+sudo install -Dm644 "$scriptDir/overrides/mkinitcpio/mkinitcpio.conf" /etc/mkinitcpio.conf || exit 1
 sudo cp $scriptDir/overrides/modprobe/i915.conf /etc/modprobe.d/i915.conf
 sudo cp $scriptDir/overrides/tlp/10-laptop.conf /etc/tlp.d/10-laptop.conf
-sudo cp $scriptDir/overrides/cmdline /etc/kernel/cmdline
+sudo install -Dm644 "$scriptDir/overrides/cmdline" /etc/kernel/cmdline || exit 1
 cp $scriptDir/overrides/hyprland/custom-config.lua ~/.config/hypr/configs/custom-config.lua
 cp $scriptDir/overrides/waybar/active-modules-top.json ~/.config/waybar/active-modules-top.json
 cp $scriptDir/overrides/waybar/bar-output.json ~/.config/waybar/bar-output.json
@@ -106,14 +106,7 @@ sudo usermod -a -G wheel ${currentUser}
 
 chmod +x ~/.scripts/bashprofile
 
-echo "Updating grub config"
-sudo cp $scriptDir/overrides/grub/grub.cfg /etc/default/grub
-sudo grub-mkconfig -o /boot/grub/grub.cfg  
-
-echo "Regenerating initramfs"
-sudo mkinitcpio -P
-
 SetupWinBoat
 
-. "$scriptDir/../../functions/themingFunctions.sh"
-SetupLimineTheming "$scriptDir/../../defaults/.files/limine-theme.conf" || exit 1
+echo "Installing GRUB with the Graphite theme"
+SetupGrub || exit 1

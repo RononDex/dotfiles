@@ -68,7 +68,6 @@ sudo cp  ~/.files/zram-config /etc/systemd/zram-generator.conf
 sudo cp ~/.files/vm-zram-settings.conf /etc/sysctl.d/99-vm-zram-parameters.conf
 sudo cp ~/.files/udev/99-uinput.rules /etc/udev/rules.d/99-uinput.rules
 sudo cp ~/.files/apparmor/parser.conf /etc/apparmor/parser.conf
-sudo cp ~/.files/limine-config /etc/default/limine
 sudo chmod -R 700 ~/.config/neomutt/mail
 chmod 600 /home/cobra/.config/aerc/accounts.conf
 mkdir -p ~/Mail/.notmuch/hooks
@@ -149,7 +148,6 @@ InstallAurPackage "ddcui"
 InstallAurPackage "svp-bin"
 InstallAurPackage "go-chroma-bin"
 InstallAurPackage "zen-browser-bin"
-InstallAurPackage "limine-mkinitcpio-hook"
 
 echo "Installing wallust"
 cargo install wallust

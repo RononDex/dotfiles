@@ -9,6 +9,7 @@ sudo -v
 while sleep 60; do sudo -n true; kill -0 $$ 2>/dev/null || exit; done &
 . ./functions/basicFunctions.sh
 . ./functions/packageFunctions.sh
+. "$scriptDirRoot/functions/grubFunctions.sh"
 . ./functions/networkingFunctions.sh
 . ./functions/astroFunctions.sh
 . ./functions/restrictedPackagesFunctions.sh

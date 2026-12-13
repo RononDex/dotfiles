@@ -33,9 +33,8 @@ BuildAndInstallKernel() (
 	export MAKEFLAGS="-j $(nproc)"
 	makepkg -sc --noconfirm
 
-	# Install kernel
+	# Install kernel; the Desktop profile generates GRUB entries after this.
 	makepkg -si --noconfirm --needed
-	sudo grub-mkconfig -o /boot/grub/grub.cfg
 )
 
 InstallPolkitRule() (
