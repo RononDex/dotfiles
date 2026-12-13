@@ -53,6 +53,9 @@ kitty.target = '~/.config/kitty/kitty-colors.conf'
 hypr.template = 'colors-hyprland.conf'
 hypr.target = '~/.config/hypr/configs/wallust-hyprland.lua'
 
+wofi.template = 'colors-wofi'
+wofi.target = '~/.config/wofi/colors'
+
 [hooks]
 # Run commands when wallust is invoked. Useful to avoid scripting.
 #wallpaper = """swww img "$(find ~/Media/Pictures/Wallpapers -iregex '.*.\\(jpg\\|jpeg\\|png\\|gif\\)' -type f | shuf -n 1)" """

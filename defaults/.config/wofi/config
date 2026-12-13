@@ -1,4 +1,5 @@
 stylesheet=style.css
+colors=colors
 show=drun
 insensitive=true
 show_icons=true
