@@ -12,4 +12,7 @@ owner /home/cobra/.gnupg/{.#lk*,pubring.kbx.lock} rwl,
 owner /home/cobra/.gnupg/trustdb.gpg r,
 
 owner /home/cobra/.config/mbsync/crypt-store/astrophotography-proton r,
+owner /home/cobra/.config/mbsync/crypt-store/tino-proton r,
+owner /home/cobra/.config/mbsync/crypt-store/tino-sag r,
+owner /home/cobra/.config/mbsync/crypt-store/webmaster-sag r,
 owner /run/user/1000/gnupg/S.gpg-agent rw,
