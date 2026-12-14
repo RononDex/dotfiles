@@ -1,0 +1,15 @@
+/usr/bin/bash ix,
+owner /home/cobra/.scripts/get-pw.sh r,
+/usr/bin/cat ix,
+/usr/bin/gpg ix,
+
+/etc/hostname r,
+/etc/machine-id r,
+
+owner /home/cobra/.gnupg/gpg.conf r,
+owner /home/cobra/.gnupg/pubring.kbx r,
+owner /home/cobra/.gnupg/{.#lk*,pubring.kbx.lock} rwl,
+owner /home/cobra/.gnupg/trustdb.gpg r,
+
+owner /home/cobra/.config/mbsync/crypt-store/astrophotography-proton r,
+owner /run/user/1000/gnupg/S.gpg-agent rw,
