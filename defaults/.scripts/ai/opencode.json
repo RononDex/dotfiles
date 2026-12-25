@@ -9,6 +9,17 @@
           "settings": { "reasoningEffort": "medium" }
         }
       }
+    },
+    "planet-express": {
+      "name": "Planet Express",
+      "env": ["PLANET_EXPRESS_API_KEY"],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://www.cs.technik.fhnw.ch/planet-express/v1"
+      },
+      "models": {
+        "default": { "name": "default" }
+      }
     }
   }
 }

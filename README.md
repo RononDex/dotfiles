@@ -162,6 +162,13 @@ For an installed launcher, edit the repository files and reapply the dotfiles
 before the next `ai` launch, or edit the installed copies in `~/.scripts/ai/`.
 Keep credentials out of committed configuration.
 
+### Planet Express
+
+In `ai`, use `/connect` to enter your Planet Express API key, then select
+`planet-express/default` in `/models`. GPT-6.2 Sol is still the configured default.
+To use an environment variable instead, set `PLANET_EXPRESS_API_KEY` inside
+`ai --shell` and run `opencode --standalone` from that shell.
+
 ### Launcher defaults
 
 | Environment variable | Default |

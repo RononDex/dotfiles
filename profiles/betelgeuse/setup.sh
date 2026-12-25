@@ -11,7 +11,7 @@ scriptDir="$(cd "$(dirname "${BASH_SOURCE[0]}")" >/dev/null 2>&1 && pwd)"
 echo "Setting up basic packages"
 sudo dnf update --assumeyes
 sudo dnf upgrade --assumeyes
-sudo dnf install --assumeyes git neovim zsh zsh-autosuggestions zsh-syntax-highlighting thefuck htop
+sudo dnf install --assumeyes git neovim zsh zsh-autosuggestions zsh-syntax-highlighting kitty-terminfo thefuck htop
 sudo dnf install --assumeyes podman podman-compose
 sudo dnf install --assumeyes dnf5-plugin-automatic btrfs-progs shadow-utils-subid
 sudo dnf install --assumeyes restic rclone fuse-sshfs
