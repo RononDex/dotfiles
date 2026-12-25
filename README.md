@@ -143,6 +143,12 @@ that directory's canonical path and mounts the directory at `/workspace`.
 mounted separately at `/root/.local/share/opencode` using a named volume.
 New sandboxes get a 16 GiB sparse root disk; existing sandboxes are not resized.
 
+New `ai` sandboxes stop after 30 minutes of inactivity, as set in
+[`Sandboxfile`](defaults/.scripts/ai/Sandboxfile). An attached `ai` or
+`ai --shell` session keeps the sandbox running, even with no keyboard input.
+The next `ai` starts a stopped sandbox again with its files intact. This
+setting is applied at creation; existing sandboxes keep their current policy.
+
 ### Editable configuration
 
 | Repository file | Sandbox destination | Purpose |
