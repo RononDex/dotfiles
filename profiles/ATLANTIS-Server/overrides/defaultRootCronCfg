@@ -1,3 +1,4 @@
 # Do a backup snapshot every day at 04:00 in tne morning
 0 5 * * *			bash /root/scripts/doBackup > /root/backupLog.log
 0 3 * * *			bash /root/scripts/updateServer > /root/updateLog.log
+0 9 * * 0			flock -n /run/smart-report.lock sh -c 'umask 077; exec /usr/local/sbin/smart-report > /var/log/smart-weekly.log 2>&1'

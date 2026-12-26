@@ -9,8 +9,6 @@ sudo cp $scriptDir/overrides/xorg/30-mouse.conf /etc/X11/xorg.conf.d/30-mouse.co
 mkdir -p ~/.ssh
 sudo mkdir /etc/dma
 sudo cp $scriptDir/overrides/dma/dma.conf /etc/dma/dma.conf
-sudo mkdir /etc/smartd
-sudo cp $scriptDir/overrides/smartd/smartd.conf /etc/smartd/smartd.conf
 cp $scriptDir/overrides/ssh/authorized_keys ~/.ssh/authorized_keys
 sudo cp $scriptDir/overrides/ssh/sshd_config /etc/ssh/sshd_config
 cp $scriptDir/overrides/mimeapps.list ~/.local/share/applications/mimeapps.list
@@ -41,11 +39,18 @@ sudo sysctl -p
 echo "Installing stuff..."
 sudo xbps-install -y linux-firmware-amd network-manager-applet firefox arc-theme arc-icon-theme nautilus
 sudo xbps-install -y dunst libnotify notification-daemon dmenu pavucontrol nextcloud-client cabextract xf86-input-evdev
-sudo xbps-install -y qemu virt-manager smartmontools
+sudo xbps-install -y qemu virt-manager
 sudo xbps-install -y python3-vdf protontricks vscode ckb-next vscode gnuplot
 sudo xbps-install -y xf86-video-amdgpu vulkan-loader mesa cryptsetup tpm2-tss cronie mesa-vaapi mesa-vdpau mesa-vulkan-radeon mesa-dri
 sudo xbps-install -y breeze breeze-cursors samba
-sudo xbps-install -y mdadm wireguard tigervnc docker dma
+sudo xbps-install -y mdadm wireguard tigervnc docker dma s-nail
+sudo xbps-install -y smartmontools s-nail &&
+	sudo install -Dm 644 "$scriptDir/overrides/smartd/smartd.conf" /etc/smartd/smartd.conf &&
+	sudo install -Dm 755 "$scriptDir/overrides/smartd/smart-report" /usr/local/sbin/smart-report ||
+	{
+		echo "Failed to install SMART monitoring" >&2
+		exit 1
+	}
 
 InstallYubiKeyStuff
 SetupDotnet
@@ -86,7 +91,8 @@ xdg-mime default nomacs.desktop image/jpg
 echo "Enabling services ..."
 EnableService sshd
 EnableService mdadm
-EnableService smartd
+[ -L /var/service/smartd ] || EnableService smartd || exit 1
+sudo sv restart smartd || exit 1
 EnableService libvirtd
 EnableService virtlockd
 EnableService virtlogd
@@ -95,12 +101,6 @@ EnableService wireguard
 EnableService docker
 EnableService cronie
 EnableService dyndns-updater
-
-echo "Ensure smartctl watches RAID devices"
-sudo smartctl --smart=on --offlineauto=on --saveauto=on /dev/sda
-sudo smartctl --smart=on --offlineauto=on --saveauto=on /dev/sdb
-sudo smartctl --smart=on --offlineauto=on --saveauto=on /dev/sdc
-sudo smartctl --smart=on --offlineauto=on --saveauto=on /dev/sdd
 
 crontab ~/.config/customCronConfig
 sudo crontab $scriptDir/overrides/defaultRootCronCfg

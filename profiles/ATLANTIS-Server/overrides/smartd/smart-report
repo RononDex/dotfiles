@@ -1,0 +1,35 @@
+#!/bin/sh
+
+printf 'SMART status for %s at %s\n' "$(hostname)" "$(date -Is)"
+devices=$(smartctl --scan-open)
+scan_status=$?
+printf '%s\n' "$devices"
+if [ "$scan_status" -ne 0 ]; then
+    printf 'SMART scan failed (smartctl exit status %s).\n' "$scan_status" >&2
+    exit "$scan_status"
+fi
+
+found=false
+status=0
+while read -r device option type _; do
+    if [ "$device" = '#' ]; then
+        status=1
+    elif [ "$option" = -d ] && [ -n "$type" ]; then
+        found=true
+        printf '\n=== %s (%s) ===\n' "$device" "$type"
+        smartctl -a -d "$type" -- "$device" </dev/null
+        drive_status=$?
+        if [ "$drive_status" -ne 0 ]; then
+            printf 'smartctl exit status: %s (see smartctl(8) for the bitmask)\n' "$drive_status"
+            status=1
+        fi
+    fi
+done <<EOF
+$devices
+EOF
+
+if ! "$found"; then
+    printf 'No drives could be opened for SMART reporting.\n' >&2
+    exit 1
+fi
+exit "$status"
