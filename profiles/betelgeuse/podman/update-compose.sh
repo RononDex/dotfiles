@@ -14,7 +14,7 @@ for project in ./*/; do
 		printf 'Updating %s\n' "$project"
 		podman compose pull &&
 			podman compose build --pull=always &&
-			podman compose up -d --force-recreate
+			podman compose --parallel 1 up -d --force-recreate
 	); then
 		printf 'Update failed for %s\n' "$project" >&2
 		status=1
