@@ -1,7 +1,8 @@
 #!/bin/bash
+set -e
 
 cd /data/containers/satisfactory
 
-sudo docker compose pull
+sudo docker compose pull --ignore-buildable
 sudo docker compose build --pull
-sudo docker compose up -d --force-recreate
+sudo docker compose up -d --wait --wait-timeout 300
