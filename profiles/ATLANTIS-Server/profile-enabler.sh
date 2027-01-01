@@ -58,27 +58,32 @@ SetupWireguardServer
 SetupMariaMySqlDb
 InstallDucDynDnsUpdateClient
 
-if [ ! -d /etc/sv/dyndns-updater/ ]; then
+if [ ! -f /etc/sv/dyndns-updater/env/NOIP_PASSWORD ]; then
 	echo "Setting up dyndns user"
-	sudo useradd -r dyndns
+	id -u dyndns >/dev/null 2>&1 || sudo useradd -r dyndns
 
-	sudo mkdir -p /etc/sv/dyndns-updater/
+	sudo install -d -m 700 -o root -g root /etc/sv/dyndns-updater/env
 
 	echo "DynDns Domain: "
-	read dyndns_domain # read the password
+	read -r dyndns_domain
 
 	echo "DynDns User: "
-	read dyndns_user # read the password
+	read -r dyndns_user
 
 	echo "Password for $1 DynDns: "
 	stty_orig=$(stty -g) # save original terminal setting.
 	stty -echo           # turn-off echoing.
-	read dyndns_passwd   # read the password
+	read -r dyndns_passwd
 	stty "$stty_orig"    # restore terminal setting.
 
-	sudo echo "#!/bin/sh" | sudo tee --append /etc/sv/dyndns-updater/run
-	sudo echo "exec chpst -u dyndns /usr/local/bin/noip-duc -g $dyndns_domain -u $dyndns_user -p $dyndns_passwd" | sudo tee --append /etc/sv/dyndns-updater/run
-	sudo chmod +x /etc/sv/dyndns-updater/run
+	printf '%s' "$dyndns_domain" | sudo install -m 600 -o root -g root /dev/stdin /etc/sv/dyndns-updater/env/NOIP_HOSTNAMES
+	printf '%s' "$dyndns_user" | sudo install -m 600 -o root -g root /dev/stdin /etc/sv/dyndns-updater/env/NOIP_USERNAME
+	printf '%s' "$dyndns_passwd" | sudo install -m 600 -o root -g root /dev/stdin /etc/sv/dyndns-updater/env/NOIP_PASSWORD
+
+	sudo install -m 755 -o root -g root /dev/stdin /etc/sv/dyndns-updater/run <<'EOF'
+#!/bin/sh
+exec chpst -e /etc/sv/dyndns-updater/env -u dyndns /usr/local/bin/noip-duc
+EOF
 
 fi
 

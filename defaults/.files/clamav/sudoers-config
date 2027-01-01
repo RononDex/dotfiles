@@ -1,1 +1,2 @@
-clamav ALL = (ALL) NOPASSWD: SETENV: /usr/bin/notify-send
+Defaults:clamav env_keep += "DBUS_SESSION_BUS_ADDRESS"
+clamav ALL = (ALL) NOPASSWD: /usr/bin/notify-send
